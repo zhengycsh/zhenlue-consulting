@@ -869,6 +869,85 @@
     statsLink.rel = "noopener nofollow";
     statsLink.title = "访问统计 · 需口令";
   }
+
+  /* ---- 设置与访问统计：左栏齿轮 → 居中超宽浮层（不遮罩）。
+     公开聚合口径只出数字（今日/7天 PV·UV、趋势、热门页面、归档累计），
+     IP 明细仍只在带口令的 /admin 看板。纯静态预览无同源服务时优雅降级。 ---- */
+  var setPanel = document.getElementById("set-panel"), setCatch = document.getElementById("set-catch"),
+    gear = document.getElementById("rail-settings"), setTimer = null;
+  var HEAT_KEY = "zhifu_hide_heat", MOTION_KEY = "zhifu_still";
+  function fmtNum(n) { n = +n || 0; return n >= 10000 ? (n / 10000).toFixed(1).replace(/\.0$/, "") + "w" : String(n); }
+  function applyDisplayPrefs() {
+    var hideHeat = false, still = false;
+    try { hideHeat = localStorage.getItem(HEAT_KEY) === "1"; still = localStorage.getItem(MOTION_KEY) === "1"; } catch (e) { }
+    document.body.classList.toggle("no-heat", hideHeat);
+    document.body.classList.toggle("still", still);
+    var h = document.getElementById("set-heat"), m = document.getElementById("set-motion");
+    if (h) h.checked = !hideHeat;
+    if (m) m.checked = !still;
+  }
+  function renderSummary(d) {
+    var kpis = document.getElementById("set-kpis"); if (!kpis) return;
+    kpis.innerHTML =
+      '<div class="set-kpi"><b>' + d.today.pv + '</b><span>今日 PV</span></div>' +
+      '<div class="set-kpi"><b>' + d.today.uv + '</b><span>今日独立 IP</span></div>' +
+      '<div class="set-kpi"><b>' + d.week.pv + '</b><span>近 7 天 PV</span></div>' +
+      '<div class="set-kpi"><b>' + d.week.humans + '</b><span>近 7 天真人访客</span></div>';
+    var days = d.days || [], bars = document.getElementById("set-bars");
+    var max = Math.max.apply(null, days.map(function (x) { return x.pv; }).concat([1]));
+    bars.innerHTML = days.length ? days.map(function (x) {
+      return '<div class="set-bar"><em>' + x.pv + '</em><i style="height:' + Math.max(2, Math.round(x.pv / max * 70)) + 'px"></i><u>' + x.day.slice(5) + '</u></div>';
+    }).join("") : '<div class="set-loading">近 7 天还没有访问记录</div>';
+    var tp = d.topPages || [], pages = document.getElementById("set-pages");
+    pages.innerHTML = tp.length ? tp.map(function (p) {
+      return '<div class="set-page"><span class="p">' + esc(p.key) + '</span><b>' + p.n + '</b></div>';
+    }).join("") : '<div class="set-page"><span class="p">暂无页面数据</span></div>';
+    var src = document.getElementById("set-src");
+    if (src) src.textContent = "数据源：" + (d.source || "-") + " · 累计（归档窗口）" + fmtNum(d.total.pv) + " PV / " + d.total.uv + " IP · 更新于 " + new Date().toLocaleTimeString("zh-CN", { hour12: false });
+  }
+  function showSummaryErr(msg) {
+    var k = document.getElementById("set-kpis");
+    if (k) k.innerHTML = '<span class="set-loading set-err">' + msg + '</span>';
+  }
+  function loadSummary() {
+    fetch(API_BASE + "/visit-summary").then(function (r) { return r.json().catch(function () { return {}; }); }).then(function (d) {
+      if (d && d.ok) renderSummary(d); else showSummaryErr("统计接口返回异常");
+    }).catch(function () { showSummaryErr("统计服务不可达（纯静态预览无同源服务）"); });
+  }
+  function openSet() {
+    if (!setPanel) return;
+    setPanel.classList.add("show"); setCatch.classList.add("show");
+    if (gear) gear.classList.add("gear-on");
+    document.body.style.overflow = "hidden";
+    loadSummary();
+    clearInterval(setTimer); setTimer = setInterval(loadSummary, 30000);
+  }
+  function closeSet() {
+    if (!setPanel) return;
+    setPanel.classList.remove("show"); setCatch.classList.remove("show");
+    if (gear) gear.classList.remove("gear-on");
+    document.body.style.overflow = "";
+    clearInterval(setTimer); setTimer = null;
+  }
+  if (gear) gear.addEventListener("click", function () {
+    if (setPanel && setPanel.classList.contains("show")) closeSet(); else openSet();
+  });
+  if (setCatch) setCatch.addEventListener("click", closeSet);
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-setclose]")) closeSet();
+  });
+  var heatSw = document.getElementById("set-heat"), motionSw = document.getElementById("set-motion");
+  if (heatSw) heatSw.addEventListener("change", function () {
+    try { localStorage.setItem(HEAT_KEY, this.checked ? "0" : "1"); } catch (e) { }
+    applyDisplayPrefs();
+  });
+  if (motionSw) motionSw.addEventListener("change", function () {
+    try { localStorage.setItem(MOTION_KEY, this.checked ? "0" : "1"); } catch (e) { }
+    applyDisplayPrefs();
+  });
+  var setAdmin = document.getElementById("set-admin");
+  if (setAdmin) setAdmin.href = API_BASE + "/admin";
+  applyDisplayPrefs();
   filters.addEventListener("click", function (e) {
     var c = e.target.closest(".pp-chip"); if (!c) return;
     if (c.dataset.f) st[c.dataset.f] = st[c.dataset.f] === c.dataset.v ? "" : c.dataset.v;
@@ -952,6 +1031,7 @@
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && mask.classList.contains("show")) { closeDetail(); return; }
+    if (e.key === "Escape" && setPanel && setPanel.classList.contains("show")) { closeSet(); return; }
     if (document.getElementById("view-same").classList.contains("show") && (e.key === "ArrowLeft" || e.key === "ArrowRight") && !/TEXTAREA|INPUT/.test(document.activeElement.tagName)) {
       var np = sameCtx.pos + (e.key === "ArrowRight" ? 1 : -1);
       if (np >= 0 && np < sameCtx.list.length) openSame(sameCtx.list[np]);

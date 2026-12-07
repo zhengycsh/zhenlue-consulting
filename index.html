@@ -38,6 +38,9 @@ body{--rail:52px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingF
 .rail-tab .ri{flex:none;width:auto;text-align:center;font-size:19px;line-height:1;}
 .rail-tab:hover{background:rgba(13,110,86,.09);color:var(--accent);}
 .rail-tab.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 6px 18px rgba(13,110,86,.28);}
+/* 设置齿轮：与三个视图图标同宽，细分隔线区分开；面板打开时高亮 */
+.rail-sep{height:1px;background:rgba(16,53,42,.1);margin:5px 9px;}
+.rail-tab.gear-on{background:rgba(13,110,86,.12);color:var(--accent);}
 
 /* views：顶栏已整条去掉（菜单在左栏），内容从页面顶部直接开始 */
 .view{display:none;max-width:1680px;margin:0 auto;padding:26px 26px 56px;}
@@ -423,6 +426,58 @@ footer p{line-height:2;}
 #dash-chart{width:100%;height:120px;display:block;}
 @media (max-width:900px){.wf-grid{grid-template-columns:1fr;}.dash-stats{grid-template-columns:repeat(2,1fr);}}
 
+/* 设置面板：左栏齿轮打开，居中超宽浮层、不遮罩（与全站浮窗偏好一致） */
+.set-catch{position:fixed;inset:0;z-index:280;display:none;}
+.set-catch.show{display:block;}
+.set-panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1100px,94vw);max-height:88vh;overflow-y:auto;
+  z-index:290;display:none;padding:26px 28px 22px;background:rgba(255,255,255,.94);backdrop-filter:blur(30px);
+  border-radius:24px;box-shadow:0 24px 80px rgba(16,53,42,.22);scrollbar-width:thin;}
+.set-panel.show{display:block;animation:setIn .32s both;}
+@keyframes setIn{from{opacity:0;transform:translate(-50%,calc(-50% + 14px));}to{opacity:1;transform:translate(-50%,-50%);}}
+.set-close{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;border:none;background:rgba(16,53,42,.07);color:var(--ts);font-size:15px;cursor:pointer;transition:.2s;}
+.set-close:hover{background:rgba(16,53,42,.14);color:var(--tp);}
+.set-head h2{font-size:20px;font-weight:800;}
+.set-sub{font-size:12px;color:var(--tt);}
+.set-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;margin-top:16px;}
+.set-card{padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.75);}
+.set-card h3{font-size:15px;font-weight:800;margin-bottom:12px;}
+.set-card h3 small{font-weight:600;color:var(--tt);font-size:11px;margin-left:6px;}
+.set-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.set-kpi{background:linear-gradient(135deg,rgba(13,110,86,.09),rgba(31,168,124,.05));border-radius:13px;padding:11px 10px;text-align:center;}
+.set-kpi b{display:block;font-size:22px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;}
+.set-kpi span{font-size:11px;color:var(--ts);}
+.set-bars{display:flex;align-items:flex-end;gap:8px;height:108px;margin-top:16px;padding-top:4px;}
+.set-bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;min-width:0;}
+.set-bar em{font-style:normal;font-size:10.5px;color:var(--ts);font-variant-numeric:tabular-nums;}
+.set-bar i{width:100%;max-width:46px;background:linear-gradient(180deg,var(--accent2),var(--accent));border-radius:5px 5px 0 0;min-height:2px;}
+.set-bar u{text-decoration:none;font-size:10px;color:var(--tt);white-space:nowrap;}
+.set-h4{font-size:12px;font-weight:800;color:var(--tt);margin:16px 0 7px;}
+.set-pages{display:flex;flex-direction:column;gap:5px;}
+.set-page{display:flex;align-items:center;gap:10px;font-size:12px;}
+.set-page .p{font-family:ui-monospace,Consolas,monospace;color:var(--ts);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.set-page b{color:var(--accent);font-variant-numeric:tabular-nums;}
+.set-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:11px;border-top:1px dashed rgba(16,53,42,.12);font-size:11.5px;color:var(--tt);flex-wrap:wrap;}
+.set-foot a{color:var(--accent);text-decoration:none;font-weight:700;}
+.set-loading{grid-column:1/-1;text-align:center;color:var(--tt);font-size:12px;padding:20px 0;}
+.set-err{color:#b3261e;}
+.set-row{display:flex;align-items:center;gap:12px;padding:12px 2px;cursor:pointer;border-bottom:1px dashed rgba(16,53,42,.08);}
+.set-row-t{flex:1;font-size:13.5px;font-weight:700;}
+.set-row-t small{display:block;font-weight:400;font-size:11.5px;color:var(--tt);margin-top:1px;}
+.set-sw{position:absolute;opacity:0;}
+.set-sw-ui{flex:none;width:40px;height:23px;border-radius:100px;background:rgba(16,53,42,.14);position:relative;transition:.22s;}
+.set-sw-ui::after{content:"";position:absolute;top:2.5px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:.22s;}
+.set-sw:checked + .set-sw-ui{background:linear-gradient(135deg,var(--accent),var(--accent2));}
+.set-sw:checked + .set-sw-ui::after{left:19px;}
+.set-note{font-size:11.5px;color:var(--tt);margin-top:11px;}
+/* 显示开关的页面级效果 */
+body.no-heat [data-heat]{display:none;}
+body.still #particle-canvas,body.still #mouse-glow{display:none;}
+body.still .ambient .blob{animation:none;}
+@media (max-width:860px){
+  .set-grid{grid-template-columns:1fr;}
+  .set-kpis{grid-template-columns:repeat(2,1fr);}
+  .rail-sep{width:1px;height:auto;margin:6px 0;}
+}
 /* marquee */
 .marquee{overflow:hidden;max-width:1400px;margin:0 auto 26px;padding:12px 0;}
 .mq-track{display:flex;gap:44px;white-space:nowrap;animation:mq 26s linear infinite;}
@@ -464,6 +519,8 @@ footer p{line-height:2;}
     <button class="rail-tab" data-view="rank" title="热榜" aria-label="热榜"><span class="ri">&#128293;</span></button>
     <button class="rail-tab" data-view="tools" title="AI 工具箱" aria-label="AI 工具箱"><span class="ri">&#129520;</span></button>
   </div>
+  <div class="rail-sep" aria-hidden="true"></div>
+  <button class="rail-tab" id="rail-settings" title="设置与访问统计" aria-label="设置与访问统计"><span class="ri">&#9881;</span></button>
 </aside>
 
 <!-- ============ PROMPTS ============ -->
@@ -520,6 +577,35 @@ footer p{line-height:2;}
   <p>提示词数据源自开源项目 <a href="https://github.com/freestylefly/awesome-gpt-image-2" target="_blank" rel="noopener" style="color:var(--ts);">awesome-gpt-image-2</a>（MIT 许可，署名各条原作者）<br>© 2026 智富AI ZHIFU.AI · jackcats.xyz · <a href="https://beian.miit.gov.cn" target="_blank" style="color:var(--ts);">豫ICP备19018042号</a></p>
   <p style="max-width:900px;margin:10px auto 0;font-size:11px;color:var(--tt);line-height:1.7;">免责声明：本站内容仅供学习参考，不构成任何投资、理财或收益建议；AI工具、模型与行情数据来自公开渠道，不保证准确与完整；变现案例为公开信息整理，实际收益因人而异。据此操作，风险自担。</p>
 </footer>
+
+<!-- 设置 + 访问统计：左栏齿轮打开，居中超宽浮层、不遮罩 -->
+<div class="set-catch" id="set-catch"></div>
+<section class="set-panel" id="set-panel" role="dialog" aria-label="设置与访问统计">
+  <button class="set-close" data-setclose aria-label="关闭设置面板">&#10005;</button>
+  <header class="set-head">
+    <h2>设置</h2>
+    <span class="set-sub">显示偏好只存在本机浏览器 · 访问统计为公开聚合口径（IP 明细仍在口令看板）</span>
+  </header>
+  <div class="set-grid">
+    <section class="set-card">
+      <h3>网站访问统计<small>今日 / 近 7 天实时</small></h3>
+      <div class="set-kpis" id="set-kpis"><span class="set-loading">统计读取中…</span></div>
+      <div class="set-bars" id="set-bars"></div>
+      <h4 class="set-h4">热门页面 Top 5</h4>
+      <div class="set-pages" id="set-pages"></div>
+      <footer class="set-foot">
+        <span id="set-src"></span>
+        <a id="set-admin" href="#" target="_blank" rel="noopener nofollow">完整看板（含 IP 明细，需口令）&rarr;</a>
+      </footer>
+    </section>
+    <section class="set-card">
+      <h3>显示</h3>
+      <label class="set-row"><span class="set-row-t">卡片热度角标<small>配方卡与榜单卡上的 🔥 数字</small></span><input type="checkbox" id="set-heat" class="set-sw" checked><i class="set-sw-ui"></i></label>
+      <label class="set-row"><span class="set-row-t">背景动效<small>粒子与鼠标光斑，低配机关掉更省电</small></span><input type="checkbox" id="set-motion" class="set-sw" checked><i class="set-sw-ui"></i></label>
+      <p class="set-note">开关立即生效并记住，下次访问自动恢复。</p>
+    </section>
+  </div>
+</section>
 
 <div class="detail-mask" id="detail-mask"><div class="detail-box" id="detail-box"></div></div>
 <div id="pp-toast"></div>
