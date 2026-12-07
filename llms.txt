@@ -1,0 +1,38 @@
+> 智富AI · AI 图片提示词库
+
+2138 条带真实出图效果的 AI 图片提示词配方：说出你要做什么图，直接返回可复制的完整提示词；每条带预览图、出处与做同款对比。
+
+## 首页
+* [提示词库首页](https://jackcats.xyz/): 说用途找配方，一键复制，做同款对比
+
+## 分类配方（13 个）
+* [其他用法 · 351 条](https://jackcats.xyz/c/other.html): 其他用法 类 AI 图片提示词，全部带真实出图预览
+* [角色与人物 · 306 条](https://jackcats.xyz/c/char.html): 角色与人物 类 AI 图片提示词，全部带真实出图预览
+* [摄影与写实 · 283 条](https://jackcats.xyz/c/photo.html): 摄影与写实 类 AI 图片提示词，全部带真实出图预览
+* [插画与艺术 · 233 条](https://jackcats.xyz/c/art.html): 插画与艺术 类 AI 图片提示词，全部带真实出图预览
+* [场景与叙事 · 230 条](https://jackcats.xyz/c/story.html): 场景与叙事 类 AI 图片提示词，全部带真实出图预览
+* [界面与UI · 229 条](https://jackcats.xyz/c/ui.html): 界面与UI 类 AI 图片提示词，全部带真实出图预览
+* [海报与字体 · 152 条](https://jackcats.xyz/c/poster.html): 海报与字体 类 AI 图片提示词，全部带真实出图预览
+* [建筑与空间 · 91 条](https://jackcats.xyz/c/arch.html): 建筑与空间 类 AI 图片提示词，全部带真实出图预览
+* [图表与信息图 · 80 条](https://jackcats.xyz/c/chart.html): 图表与信息图 类 AI 图片提示词，全部带真实出图预览
+* [品牌与Logo · 76 条](https://jackcats.xyz/c/brand.html): 品牌与Logo 类 AI 图片提示词，全部带真实出图预览
+* [产品与电商 · 68 条](https://jackcats.xyz/c/shop.html): 产品与电商 类 AI 图片提示词，全部带真实出图预览
+* [历史与古典 · 22 条](https://jackcats.xyz/c/hist.html): 历史与古典 类 AI 图片提示词，全部带真实出图预览
+* [文档与出版 · 17 条](https://jackcats.xyz/c/doc.html): 文档与出版 类 AI 图片提示词，全部带真实出图预览
+
+## 精选配方（12 条）
+* [高端 3D 收藏玩具头像](https://jackcats.xyz/p/378.html): 角色与人物 · 编号 #378
+* [樱花咖啡户外人像](https://jackcats.xyz/p/377.html): 摄影与写实 · 编号 #377
+* [泼洒抹茶街头手机照片](https://jackcats.xyz/p/376.html): 摄影与写实 · 编号 #376
+* [古希腊三哲时间轴城市图](https://jackcats.xyz/p/375.html): 图表与信息图 · 编号 #375
+* [高端肉类海鲜品牌英雄图](https://jackcats.xyz/p/373.html): 产品与电商 · 编号 #373
+* [Crumple Chair 概念沙发研发板](https://jackcats.xyz/p/370.html): 产品与电商 · 编号 #370
+* [科学家收藏级玩具发布板](https://jackcats.xyz/p/365.html): 产品与电商 · 编号 #365
+* [抹茶品牌触点系统视觉板](https://jackcats.xyz/p/362.html): 品牌与Logo · 编号 #362
+* [手机爆炸拆解图](https://jackcats.xyz/p/361.html): 图表与信息图 · 编号 #361
+* [长发造型分析信息图](https://jackcats.xyz/p/360.html): 图表与信息图 · 编号 #360
+* [水墨双重曝光人物海报](https://jackcats.xyz/p/359.html): 海报与字体 · 编号 #359
+* [Logo 与品牌身份系统提示词合集](https://jackcats.xyz/p/354.html): 品牌与Logo · 编号 #354
+
+## 完整目录
+* [llms-full.txt](https://jackcats.xyz/llms-full.txt): 全部 2138 条配方的完整提示词原文（LLM 可直接整读）
